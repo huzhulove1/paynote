@@ -1,0 +1,22 @@
+{
+  "name": "paynote",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local USDC payment notes for agent work, settled on Arc testnet.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "check": "node scripts/check.js",
+    "new-key": "node scripts/new-key.js"
+  },
+  "license": "MIT",
+  "author": "Hu Bin",
+  "dependencies": {
+    "@circle-fin/developer-controlled-wallets": "10.8.1",
+    "viem": "2.58.10"
+  }
+}
