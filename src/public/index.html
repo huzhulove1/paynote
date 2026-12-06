@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Paynote</title>
+    <meta
+      name="description"
+      content="Paynote writes a USDC payment note for a piece of agent work and settles it on Arc testnet."
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <p class="eyebrow">USDC payment notes</p>
+        <h1>Paynote</h1>
+      </div>
+      <p class="affiliation">Independent demo by 胡槟 (Hu Bin). Not affiliated with Circle.</p>
+    </header>
+
+    <div id="banner" class="banner" role="status" aria-live="polite">Loading Arc testnet status…</div>
+
+    <main>
+      <section class="panel" aria-labelledby="create-heading">
+        <h2 id="create-heading">New note</h2>
+        <p class="lede">
+          A note is a request to pay someone for a short piece of work. Settlement uses USDC on Arc testnet
+          when a signer is configured. Otherwise the receipt stays on this computer and is marked sandbox.
+        </p>
+        <form id="note-form">
+          <label for="task">Work</label>
+          <textarea id="task" name="task" maxlength="280" required placeholder="Summarize the Paynote README into five bullets"></textarea>
+
+          <div class="row">
+            <div>
+              <label for="amount">Amount (USDC)</label>
+              <input id="amount" name="amount" inputmode="decimal" value="0.05" required autocomplete="off" />
+            </div>
+            <div>
+              <label for="payee">Payee address</label>
+              <input id="payee" name="payee" spellcheck="false" required autocomplete="off" placeholder="0x…" />
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="ghost" id="fill-sample">Fill sample</button>
+            <button type="submit" class="secondary" id="create-note">Create note</button>
+            <button type="button" class="primary" id="run-agent">Run local agent</button>
+          </div>
+          <p class="fine" id="agent-note">
+            The local agent does not call a model. It submits this note to Paynote’s own API and settles it.
+            It is not Circle Agent Wallets.
+          </p>
+          <p class="form-error" id="form-error" role="alert"></p>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="chain-heading">
+        <h2 id="chain-heading">Arc testnet</h2>
+        <dl class="facts" id="facts"></dl>
+        <p class="fine" id="balance-note"></p>
+        <p class="fine">
+          Testnet USDC comes from <a href="https://faucet.circle.com">faucet.circle.com</a>.
+          Blocks are on <a href="https://explorer.testnet.arc.io">explorer.testnet.arc.io</a>.
+        </p>
+      </section>
+
+      <section class="panel ledger" aria-labelledby="ledger-heading">
+        <h2 id="ledger-heading">Notes</h2>
+        <div id="notes" class="notes"></div>
+      </section>
+
+      <section class="panel receipt-wrap" aria-labelledby="receipt-heading">
+        <h2 id="receipt-heading">Receipt</h2>
+        <div id="receipt" class="receipt empty">
+          <p>Settle a note to see a receipt. A sandbox receipt says SANDBOX and has no transaction hash.</p>
+        </div>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+    <noscript>Paynote needs JavaScript to read Arc testnet and to settle a note.</noscript>
+  </body>
+</html>
